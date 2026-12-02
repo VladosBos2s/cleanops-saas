@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CheckSquare, Clock, Layers, Plus, Sparkles } from 'lucide-react';
+import { Check, Clock, Layers, Plus, SlidersHorizontal } from 'lucide-react';
 import { apiRequest } from '@/lib/api';
 import { AddonService, ServiceType } from '@/types/cleanops';
 
@@ -93,35 +93,37 @@ export default function CatalogTab({
   return (
     <div className="space-y-6">
       {error && (
-        <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+        <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/25 text-rose-300 text-xs">
           {error}
         </div>
       )}
 
       {/* Service Tiers Section */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3.5">
-          <h2 className="text-base font-semibold text-white flex items-center gap-2">
-            <Plus className="w-4 h-4 text-emerald-400" />
-            New Service Tier
-          </h2>
+        <div className="lg:col-span-5 bg-[#121417] border border-zinc-800/90 rounded-xl p-5 space-y-3.5">
+          <div className="pb-3 border-b border-zinc-800/80">
+            <h2 className="text-sm font-semibold text-zinc-100 flex items-center gap-2">
+              <Plus className="w-4 h-4 text-zinc-400" />
+              <span>New Service Tier</span>
+            </h2>
+          </div>
 
           <form onSubmit={handleCreateService} className="space-y-3">
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1">Tier Name</label>
+              <label className="block text-xs font-medium text-zinc-400 mb-1">Tier Name</label>
               <input
                 type="text"
                 required
                 value={serviceName}
                 onChange={(e) => setServiceName(e.target.value)}
                 placeholder="Move-In / Move-Out Clean"
-                className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500"
+                className="w-full px-3 py-2 rounded-lg bg-[#0B0C0E] border border-zinc-800 text-xs sm:text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500"
               />
             </div>
 
             <div className="grid grid-cols-3 gap-2.5">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-zinc-400 mb-1">
                   Base ({currency})
                 </label>
                 <input
@@ -130,50 +132,50 @@ export default function CatalogTab({
                   required
                   value={basePrice}
                   onChange={(e) => setBasePrice(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2 rounded-lg bg-[#0B0C0E] border border-zinc-800 font-mono text-xs sm:text-sm text-zinc-100 focus:outline-none focus:border-zinc-500"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">Per m²</label>
+                <label className="block text-xs font-medium text-zinc-400 mb-1">Per m²</label>
                 <input
                   type="number"
                   step="0.01"
                   required
                   value={pricePerSqm}
                   onChange={(e) => setPricePerSqm(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2 rounded-lg bg-[#0B0C0E] border border-zinc-800 font-mono text-xs sm:text-sm text-zinc-100 focus:outline-none focus:border-zinc-500"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">Minutes</label>
+                <label className="block text-xs font-medium text-zinc-400 mb-1">Minutes</label>
                 <input
                   type="number"
                   required
                   value={estimatedMinutes}
                   onChange={(e) => setEstimatedMinutes(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2 rounded-lg bg-[#0B0C0E] border border-zinc-800 font-mono text-xs sm:text-sm text-zinc-100 focus:outline-none focus:border-zinc-500"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1">
+              <label className="block text-xs font-medium text-zinc-400 mb-1">
                 Default Checklist Template (one task per line)
               </label>
               <textarea
                 rows={4}
                 value={checklistText}
                 onChange={(e) => setChecklistText(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500"
+                className="w-full px-3 py-2 rounded-lg bg-[#0B0C0E] border border-zinc-800 text-xs text-zinc-100 focus:outline-none focus:border-zinc-500"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-semibold text-sm transition cursor-pointer"
+              className="w-full py-2.5 px-4 rounded-lg bg-zinc-100 hover:bg-white disabled:opacity-50 text-zinc-950 font-semibold text-sm transition cursor-pointer"
             >
-              Add Service Tier
+              Publish Service Tier
             </button>
           </form>
         </div>
@@ -182,32 +184,32 @@ export default function CatalogTab({
           {services.map((s) => (
             <div
               key={s.id}
-              className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3"
+              className="bg-[#121417] border border-zinc-800/90 rounded-xl p-4 sm:p-5 space-y-3"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-emerald-400" />
-                  <h3 className="font-semibold text-white text-sm sm:text-base">{s.name}</h3>
+                  <Layers className="w-4 h-4 text-zinc-400" />
+                  <h3 className="font-semibold text-zinc-100 text-sm sm:text-base">{s.name}</h3>
                 </div>
-                <div className="flex items-center gap-3 text-xs">
-                  <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 font-semibold">
+                <div className="flex items-center gap-3 font-mono text-xs">
+                  <span className="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-zinc-200 font-semibold tabular-nums">
                     {s.basePrice} {currency} + {s.pricePerSqm}/m²
                   </span>
-                  <span className="inline-flex items-center gap-1 text-slate-400">
-                    <Clock className="w-3.5 h-3.5" />
-                    {s.estimatedMinutes} min
+                  <span className="inline-flex items-center gap-1 text-zinc-400">
+                    <Clock className="w-3.5 h-3.5 text-zinc-500" />
+                    {s.estimatedMinutes}m
                   </span>
                 </div>
               </div>
 
-              <div className="space-y-1 pt-2 border-t border-slate-800/80">
-                <div className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">
-                  Auto-generated Checklist ({s.defaultChecklist.length} items)
+              <div className="space-y-1.5 pt-2.5 border-t border-zinc-800/80">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                  Auto-generated QA Checklist ({s.defaultChecklist.length} items)
                 </div>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-300">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-zinc-300">
                   {s.defaultChecklist.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-1.5">
-                      <CheckSquare className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                      <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -219,29 +221,31 @@ export default function CatalogTab({
       </div>
 
       {/* Add-on Services Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-4 border-t border-slate-800">
-        <div className="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
-          <h2 className="text-base font-semibold text-white flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-sky-400" />
-            New Add-on Extra
-          </h2>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-4 border-t border-zinc-800/90">
+        <div className="lg:col-span-5 bg-[#121417] border border-zinc-800/90 rounded-xl p-5 space-y-3">
+          <div className="pb-3 border-b border-zinc-800/80">
+            <h2 className="text-sm font-semibold text-zinc-100 flex items-center gap-2">
+              <SlidersHorizontal className="w-4 h-4 text-zinc-400" />
+              <span>New Add-on Extra</span>
+            </h2>
+          </div>
 
           <form onSubmit={handleCreateAddon} className="space-y-3">
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1">Add-on Name</label>
+              <label className="block text-xs font-medium text-zinc-400 mb-1">Add-on Name</label>
               <input
                 type="text"
                 required
                 value={addonName}
                 onChange={(e) => setAddonName(e.target.value)}
                 placeholder="Inside Fridge Sanitization"
-                className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500"
+                className="w-full px-3 py-2 rounded-lg bg-[#0B0C0E] border border-zinc-800 text-xs sm:text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-zinc-400 mb-1">
                   Price ({currency})
                 </label>
                 <input
@@ -250,17 +254,19 @@ export default function CatalogTab({
                   required
                   value={addonPrice}
                   onChange={(e) => setAddonPrice(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2 rounded-lg bg-[#0B0C0E] border border-zinc-800 font-mono text-xs sm:text-sm text-zinc-100 focus:outline-none focus:border-zinc-500"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">Extra Minutes</label>
+                <label className="block text-xs font-medium text-zinc-400 mb-1">
+                  Extra Minutes
+                </label>
                 <input
                   type="number"
                   required
                   value={addonMinutes}
                   onChange={(e) => setAddonMinutes(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2 rounded-lg bg-[#0B0C0E] border border-zinc-800 font-mono text-xs sm:text-sm text-zinc-100 focus:outline-none focus:border-zinc-500"
                 />
               </div>
             </div>
@@ -268,7 +274,7 @@ export default function CatalogTab({
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 disabled:opacity-50 text-slate-950 font-semibold text-sm transition cursor-pointer"
+              className="w-full py-2.5 px-4 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 disabled:opacity-50 text-zinc-100 font-semibold text-sm transition cursor-pointer"
             >
               Add Extra Option
             </button>
@@ -279,13 +285,15 @@ export default function CatalogTab({
           {addons.map((addon) => (
             <div
               key={addon.id}
-              className="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex items-center justify-between"
+              className="bg-[#121417] border border-zinc-800/90 rounded-xl p-4 flex items-center justify-between"
             >
               <div>
-                <div className="font-medium text-sm text-white">{addon.name}</div>
-                <div className="text-xs text-slate-400">+{addon.extraMinutes} min</div>
+                <div className="font-medium text-sm text-zinc-100">{addon.name}</div>
+                <div className="font-mono text-[11px] text-zinc-500">
+                  +{addon.extraMinutes} min crew time
+                </div>
               </div>
-              <div className="text-sm font-bold text-sky-400">
+              <div className="font-mono text-sm font-semibold text-zinc-200 tabular-nums">
                 +{addon.price} {currency}
               </div>
             </div>
